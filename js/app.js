@@ -126,6 +126,8 @@
   }
   function chrome() {
     const p = B.profil, n = p.nama_puskesmas || CFG.NAMA, wa = waLink(B.kontak.whatsapp), b = $('#navWa');
+    const lg = img(p.logo_url, 120), L = $('.logo');
+    if (lg) { L.innerHTML = `<img src="${esc(lg)}" alt="" width="34" height="34" style="width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff">`; $('link[rel=icon]').href = lg; }
     $('#brandName').textContent = n; $('#footName').textContent = n; $('#footAddr').textContent = p.alamat || '';
     b.hidden = !wa; if (wa) b.href = wa;
   }

@@ -25,7 +25,7 @@
     galeri: { t: 'Galeri Kegiatan', i: '🖼️', name: 'judul', img: 'foto_url', cols: [['judul', 'Judul'], ['kategori', 'Kategori'], ['tanggal', 'Tanggal', 'd']], def: { tanggal: U.today() },
       f: [T('judul', 'Judul kegiatan', { req: 1 }), T('kategori', 'Kategori', { dl: 1, ph: 'mis. Posyandu, Penyuluhan' }), T('tanggal', 'Tanggal', { t: 'date' }), T('keterangan', 'Keterangan'), T('foto_url', 'Foto', { t: 'image', max: 1600, req: 1 })] }
   };
-  const PROF = [T('nama_puskesmas', 'Nama puskesmas', { req: 1 }), T('tagline', 'Tagline beranda'), T('sejarah', 'Sejarah', { t: 'area', rows: 5 }), T('visi', 'Visi', { t: 'area', rows: 2 }), T('misi', 'Misi', { t: 'area', rows: 4, h: 'Satu poin per baris.' }), T('nilai', 'Nilai-nilai', { t: 'area', rows: 3, h: 'Satu nilai per baris.' }), T('alamat', 'Alamat', { t: 'area', rows: 2 }), T('telp', 'Telepon', { t: 'tel' }), T('jam_buka', 'Jam operasional', { ph: 'mis. Senin - Sabtu, 07.30 - 14.00 WIB' }), T('embed_maps', 'Peta Google Maps', { t: 'area', rows: 3, h: 'Google Maps → Bagikan → Sematkan peta → salin kode HTML, tempel di sini.' }), T('banner_url', 'Foto banner beranda', { t: 'image', max: 1600 })];
+  const PROF = [T('nama_puskesmas', 'Nama puskesmas', { req: 1 }), T('tagline', 'Tagline beranda'), T('sejarah', 'Sejarah', { t: 'area', rows: 5 }), T('visi', 'Visi', { t: 'area', rows: 2 }), T('misi', 'Misi', { t: 'area', rows: 4, h: 'Satu poin per baris.' }), T('nilai', 'Nilai-nilai', { t: 'area', rows: 3, h: 'Satu nilai per baris.' }), T('alamat', 'Alamat', { t: 'area', rows: 2 }), T('telp', 'Telepon', { t: 'tel' }), T('jam_buka', 'Jam operasional', { ph: 'mis. Senin - Sabtu, 07.30 - 14.00 WIB' }), T('embed_maps', 'Peta Google Maps', { t: 'area', rows: 3, h: 'Google Maps → Bagikan → Sematkan peta → salin kode HTML, tempel di sini.' }), T('banner_url', 'Foto banner beranda', { t: 'image', max: 1600 }), T('logo_url', 'Logo puskesmas', { t: 'image', max: 400, h: 'Disarankan gambar persegi (PNG/JPG), tampil di menu atas dan footer.' })];
   const KONT = [T('telepon', 'Telepon', { t: 'tel' }), T('whatsapp', 'WhatsApp', { t: 'tel', ph: '08xxxxxxxxxx', h: 'Tombol WhatsApp hanya muncul bila diisi.' }), T('email', 'Email', { t: 'email' }), T('instagram', 'Instagram'), T('facebook', 'Facebook')];
 
   // ---------- Form generik ----------
@@ -43,7 +43,7 @@
     const o = {};
     fs.forEach(f => {
       const el = $('#f_' + f.k); if (!el) return;
-      if (f.t === 'image') { if (PEND[f.k]) { o.fileB64 = PEND[f.k].b64; o.fileMime = PEND[f.k].mime; } }
+      if (f.t === 'image') { if (PEND[f.k]) { o.fileB64 = PEND[f.k].b64; o.fileMime = PEND[f.k].mime; o['fb_' + f.k] = PEND[f.k].b64; o['fm_' + f.k] = PEND[f.k].mime; } }
       else o[f.k] = f.t === 'rich' ? el.innerHTML : el.value;
     });
     return o;
